@@ -1,0 +1,9 @@
+FROM node:22.15.0-bookworm-slim
+WORKDIR /app
+COPY package*.json ./
+#lance l'installation des paquets
+RUN npm install
+COPY . . 
+# rend le port accessible depuis intérieur
+EXPOSE 5173
+CMD ["npm","run","dev"]
